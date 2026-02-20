@@ -1,27 +1,38 @@
  "use client";
 
-import React, { useState } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { FcGoogle } from 'react-icons/fc';
 import { FaGithub } from 'react-icons/fa';
 import { HiOutlineUser, HiOutlineMail } from 'react-icons/hi';
 
-export default function PearlThoughtLoginFinal() {
-  const [loading, setLoading] = useState(false);
-  const [inputValue, setInputValue] = useState('');
-  const [rememberMe, setRememberMe] = useState(false);
+import { useRouter } from 'next/navigation';
 
-  const handleLogin = (e) => {
+export default function PearlThoughtLoginFinal() {
+  const router = useRouter();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [inputValue, setInputValue] = useState<string>('');
+  const [rememberMe, setRememberMe] = useState<boolean>(false);
+
+  const handleLogin = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    
+    
     setTimeout(() => {
       setLoading(false);
-      alert("PearlThought: Redirecting to your dashboard...");
-    }, 2000);
+     
+      router.push('/otp'); 
+    }, 1500);
+  };
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] relative overflow-hidden font-sans">
+     
       <div className="absolute top-[-15%] left-[-10%] w-[600px] h-[600px] bg-sky-100/50 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-white rounded-full blur-[100px]" />
 
@@ -57,7 +68,7 @@ export default function PearlThoughtLoginFinal() {
                   required
                   type="text" 
                   value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
+                  onChange={handleInputChange}
                   placeholder="login with Mobile or Email"
                   className="w-full pl-16 pr-6 py-5 bg-white border-2 border-slate-50 rounded-[28px] outline-none transition-all duration-300 text-slate-900 font-bold placeholder:text-slate-200 shadow-sm group-hover:shadow-md focus:shadow-lg focus:shadow-sky-100 focus:border-sky-400 text-center"
                 />
@@ -79,6 +90,7 @@ export default function PearlThoughtLoginFinal() {
             </div>
 
             <motion.button 
+              type="submit"
               whileHover={{ y: -2, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               disabled={loading}
@@ -95,11 +107,11 @@ export default function PearlThoughtLoginFinal() {
           </div>
 
           <div className="space-y-4">
-            <button className="w-full py-4 bg-[#f8faff] hover:bg-sky-50 border-2 border-sky-100/50 text-slate-900 font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-sm hover:shadow-md active:scale-95">
+            <button type="button" className="w-full py-4 bg-[#f8faff] hover:bg-sky-50 border-2 border-sky-100/50 text-slate-900 font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-sm hover:shadow-md active:scale-95">
               <FcGoogle size={24} />
               <span className="text-[13px] tracking-tight">Continue with Google</span>
             </button>
-            <button className="w-full py-4 bg-[#24292F] hover:bg-black text-white font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-lg active:scale-95">
+            <button type="button" className="w-full py-4 bg-[#24292F] hover:bg-black text-white font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-lg active:scale-95">
               <FaGithub size={22} />
               <span className="text-[13px] tracking-tight text-white/90">Continue with GitHub</span>
             </button>
@@ -108,7 +120,7 @@ export default function PearlThoughtLoginFinal() {
           <div className="text-center mt-12 pt-8 border-t border-slate-50">
             <p className="text-slate-400 text-sm font-bold tracking-tight">
               Don't have an account? 
-              <button className="ml-2 text-sky-500 font-black hover:text-sky-700 hover:underline underline-offset-8 transition-all uppercase text-[11px] tracking-widest">Sign up</button>
+              <button type="button" className="ml-2 text-sky-500 font-black hover:text-sky-700 hover:underline underline-offset-8 transition-all uppercase text-[11px] tracking-widest">Sign up</button>
             </p>
           </div>
         </div>
