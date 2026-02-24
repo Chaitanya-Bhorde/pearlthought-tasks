@@ -1,36 +1,15 @@
- import { Geist, Geist_Mono } from "next/font/google";
+ "use client";
 import "./globals.css";
+import Navbar from "../components/navbar";
 
-import React, { ReactNode } from "react";
-
-import type { Metadata } from "next";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-
-export const metadata: Metadata = {
-  title: "PearlThought | Auth System",
-  description: "Modern Authentication UI",
-};
-
-
-interface RootLayoutProps {
-  children: ReactNode;
-}
-
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+      <body className="bg-[#F8FAFC]">
+        <Navbar />
+        <main className="pt-20">
+          {children}
+        </main>
       </body>
     </html>
   );

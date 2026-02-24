@@ -1,130 +1,180 @@
  "use client";
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-import React, { useState, ChangeEvent, FormEvent } from 'react';
-import { motion } from 'framer-motion';
-import { FcGoogle } from 'react-icons/fc';
-import { FaGithub } from 'react-icons/fa';
-import { HiOutlineUser, HiOutlineMail } from 'react-icons/hi';
-
+import { HiArrowRight, HiShieldCheck, HiLightningBolt, HiSparkles, HiSearch } from 'react-icons/hi';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-export default function PearlThoughtLoginFinal() {
+export default function LandingPage() {
   const router = useRouter();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [inputValue, setInputValue] = useState<string>('');
-  const [rememberMe, setRememberMe] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const handleLogin = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    
-    
-    setTimeout(() => {
-      setLoading(false);
-     
-      router.push('/otp'); 
-    }, 1500);
+  useEffect(() => {
+    const user = localStorage.getItem('userLogin');
+    if (user) setIsLoggedIn(true);
+
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleProtectedClick = (path: string) => {
+    if (!isLoggedIn) {
+      router.push('/login');
+    } else {
+      router.push(path);
+    }
   };
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] relative overflow-hidden font-sans">
-     
-      <div className="absolute top-[-15%] left-[-10%] w-[600px] h-[600px] bg-sky-100/50 rounded-full blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-white rounded-full blur-[100px]" />
-
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 w-full max-w-[460px] px-6"
-      >
-        <div className="bg-white/90 backdrop-blur-2xl shadow-[0_50px_120px_-20px_rgba(186,230,253,0.5)] rounded-[52px] p-10 md:p-14 border border-white/80 transition-all">
-          <div className="text-center mb-10">
+    <div className="bg-[#FDFEFF] min-h-screen font-sans overflow-x-hidden selection:bg-sky-100 selection:text-sky-600">
+      
+      
+      <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
+        isScrolled ? 'py-4 px-4' : 'py-8 px-6'
+      }`}>
+        <div className={`max-w-7xl mx-auto px-8 py-3 flex justify-between items-center transition-all duration-500 rounded-[2.5rem] ${
+          isScrolled ? 'bg-white/70 backdrop-blur-2xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.05)] border border-white/40' : 'bg-transparent'
+        }`}>
+          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => router.push('/')}>
             <motion.div 
-              whileHover={{ rotate: 5, scale: 1.05 }}
-              className="w-20 h-20 bg-gradient-to-br from-sky-600 to-blue-500 rounded-[26px] mx-auto mb-6 flex items-center justify-center shadow-2xl shadow-sky-200 border-4 border-white"
+              whileHover={{ rotate: 15, scale: 1.1 }}
+              className="w-11 h-11 bg-gradient-to-tr from-sky-600 to-sky-400 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-sky-200"
             >
-              <div className="relative flex items-center justify-center">
-                <div className="w-8 h-10 border-r-4 border-t-4 border-white rounded-tr-xl" />
-                <div className="absolute w-4 h-4 bg-white rounded-full -top-1 -right-1" />
-              </div>
+              P
             </motion.div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight leading-none">PearlThought</h1>
-            <p className="text-slate-500 font-medium text-sm mt-3 px-4 italic">Log in to your account</p>
+            <span className="text-2xl font-black text-slate-900 tracking-tighter group-hover:text-sky-500 transition-colors">PearlThought</span>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div className="space-y-2 text-center">
-              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Login with Mobile or Email</label>
-              <div className="relative group mt-2">
-                <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-sky-500 transition-colors z-20">
-                  {inputValue.includes('@') ? <HiOutlineMail size={22}/> : <HiOutlineUser size={22} />}
-                </div>
-                <input 
-                  required
-                  type="text" 
-                  value={inputValue}
-                  onChange={handleInputChange}
-                  placeholder="login with Mobile or Email"
-                  className="w-full pl-16 pr-6 py-5 bg-white border-2 border-slate-50 rounded-[28px] outline-none transition-all duration-300 text-slate-900 font-bold placeholder:text-slate-200 shadow-sm group-hover:shadow-md focus:shadow-lg focus:shadow-sky-100 focus:border-sky-400 text-center"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between px-3">
-              <label className="flex items-center gap-3 cursor-pointer group" onClick={() => setRememberMe(!rememberMe)}>
-                <div className={`h-6 w-6 rounded-lg border-2 transition-all flex items-center justify-center ${rememberMe ? 'bg-sky-500 border-sky-500 shadow-md shadow-sky-200' : 'bg-white border-slate-200'}`}>
-                  {rememberMe && (
-                    <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </motion.svg>
-                  )}
-                </div>
-                <span className="text-sm font-bold text-slate-400 group-hover:text-slate-800 transition-colors tracking-tight">Remember me</span>
-              </label>
-              <button type="button" className="text-xs font-black text-red-500/80 hover:text-red-600 transition-colors uppercase tracking-tight">Forgot?</button>
-            </div>
-
-            <motion.button 
-              type="submit"
-              whileHover={{ y: -2, scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              disabled={loading}
-              className="w-full py-5 bg-sky-500 hover:bg-sky-600 text-white font-black rounded-[28px] shadow-2xl shadow-sky-100 transition-all flex items-center justify-center uppercase text-sm tracking-[2px]"
-            >
-              {loading ? <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin" /> : "Login"}
-            </motion.button>
-          </form>
-
-          <div className="relative my-10 flex items-center">
-            <div className="flex-1 h-[1.5px] bg-slate-100"></div>
-            <span className="px-5 text-[9px] font-black text-slate-300 uppercase tracking-[4px]">OR LOGIN WITH</span>
-            <div className="flex-1 h-[1.5px] bg-slate-100"></div>
-          </div>
-
-          <div className="space-y-4">
-            <button type="button" className="w-full py-4 bg-[#f8faff] hover:bg-sky-50 border-2 border-sky-100/50 text-slate-900 font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-sm hover:shadow-md active:scale-95">
-              <FcGoogle size={24} />
-              <span className="text-[13px] tracking-tight">Continue with Google</span>
-            </button>
-            <button type="button" className="w-full py-4 bg-[#24292F] hover:bg-black text-white font-bold rounded-[24px] flex items-center justify-center gap-4 transition-all shadow-lg active:scale-95">
-              <FaGithub size={22} />
-              <span className="text-[13px] tracking-tight text-white/90">Continue with GitHub</span>
-            </button>
-          </div>
-
-          <div className="text-center mt-12 pt-8 border-t border-slate-50">
-            <p className="text-slate-400 text-sm font-bold tracking-tight">
-              Don't have an account? 
-              <button type="button" className="ml-2 text-sky-500 font-black hover:text-sky-700 hover:underline underline-offset-8 transition-all uppercase text-[11px] tracking-widest">Sign up</button>
-            </p>
+          <div className="hidden md:flex items-center gap-10">
+            {['Doctors', 'Appointments', 'History'].map((item) => (
+              <button 
+                key={item}
+                onClick={() => handleProtectedClick(`/${item.toLowerCase()}`)}
+                className="text-[10px] font-black text-slate-500 hover:text-sky-500 transition-all uppercase tracking-[3px] relative group"
+              >
+                {item}
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-sky-400 transition-all group-hover:w-full" />
+              </button>
+            ))}
+            
+            {!isLoggedIn ? (
+              <Link href="/login">
+                <motion.button 
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-3.5 bg-slate-900 text-white rounded-full font-black text-[10px] uppercase tracking-[2px] shadow-2xl shadow-slate-200 hover:bg-sky-500 transition-all"
+                >
+                  Join Now
+                </motion.button>
+              </Link>
+            ) : (
+              <button 
+                onClick={() => { localStorage.removeItem('userLogin'); setIsLoggedIn(false); }}
+                className="px-8 py-3.5 bg-red-50 text-red-500 rounded-full font-black text-[10px] uppercase tracking-[2px] hover:bg-red-500 hover:text-white transition-all border border-red-100"
+              >
+                Logout
+              </button>
+            )}
           </div>
         </div>
-      </motion.div>
+      </nav>
+
+      
+      <section className="relative pt-60 pb-40 px-6 overflow-hidden">
+        <motion.div 
+          animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
+          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-sky-200/30 rounded-full blur-[140px] -z-10" 
+        />
+        <motion.div 
+          animate={{ x: [0, -40, 0], y: [0, 50, 0] }}
+          transition={{ duration: 12, repeat: Infinity }}
+          className="absolute bottom-[10%] left-[-5%] w-[500px] h-[500px] bg-purple-100/30 rounded-full blur-[140px] -z-10" 
+        />
+
+        <div className="max-w-7xl mx-auto text-center">
+          <motion.div variants={containerVariants} initial="hidden" animate="visible">
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 bg-sky-50 border border-sky-100 rounded-full text-sky-600 text-[10px] font-black uppercase tracking-[3px] mb-8">
+              <HiSparkles className="animate-pulse" /> Future of Healthcare
+            </motion.div>
+
+            <motion.h1 variants={itemVariants} className="text-7xl md:text-[9rem] font-black text-slate-900 leading-[0.85] tracking-[-0.05em] mb-12">
+              Smart Health<br /> 
+              <span className="bg-gradient-to-r from-sky-500 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Scheduling.</span>
+            </motion.h1>
+
+            <motion.p variants={itemVariants} className="mt-12 text-slate-400 text-xl font-medium max-w-2xl mx-auto leading-relaxed italic">
+              Book specialists in seconds. Access your history securely. Experience healthcare that moves at your speed.
+            </motion.p>
+            
+            <motion.div variants={itemVariants} className="mt-16 flex flex-col md:flex-row justify-center items-center gap-6">
+              <motion.button 
+                whileHover={{ scale: 1.05, y: -5 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => handleProtectedClick('/home')}
+                className="px-12 py-7 bg-sky-500 text-white font-black rounded-[2.5rem] hover:bg-slate-900 transition-all shadow-xl uppercase text-xs tracking-[4px] flex items-center gap-4 group"
+              >
+                Start Booking <HiArrowRight size={22} className="group-hover:translate-x-2 transition-transform" />
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+     
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { icon: <HiLightningBolt size={30}/>, title: "Instant Access", desc: "No queues. Book your doctor in under 30 seconds." },
+            { icon: <HiShieldCheck size={30}/>, title: "Highly Secure", desc: "Your data is encrypted with military-grade protocols." },
+            { icon: <HiSearch size={30}/>, title: "Precision Search", desc: "Find the exact specialist based on ratings and proximity." }
+          ].map((feature, i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="p-10 rounded-[3rem] bg-[#F8FAFC] border border-slate-50 hover:bg-white hover:shadow-2xl transition-all group"
+            >
+              <div className="w-16 h-16 bg-white rounded-[1.8rem] flex items-center justify-center text-sky-500 shadow-sm mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all duration-500">
+                {feature.icon}
+              </div>
+              <h3 className="text-xl font-black text-slate-900 mb-4 tracking-tight">{feature.title}</h3>
+              <p className="text-slate-400 font-medium italic">{feature.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* --- FOOTER --- */}
+      <footer className="bg-slate-900 pt-32 pb-16 text-white rounded-t-[5rem]">
+        <div className="max-w-7xl mx-auto px-10 text-center">
+           <div className="flex items-center justify-center gap-3 mb-8">
+              <div className="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white font-black text-xl">P</div>
+              <span className="text-2xl font-black tracking-tighter">PearlThought</span>
+           </div>
+           <p className="text-slate-500 text-[10px] font-black uppercase tracking-[5px]">
+            © 2026 PearlThought Healthcare. Redefining medical access.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
