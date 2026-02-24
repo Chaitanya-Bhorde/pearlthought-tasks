@@ -14,7 +14,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
 
-    // --- Check if Account Exists (Matching with Objects) ---
+  
     const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
     const user = registeredUsers.find((u: any) => u.contact === inputValue);
 
@@ -23,7 +23,7 @@ export default function LoginPage() {
       return;
     }
 
-    // --- Validation & OTP Generation ---
+    
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[0-9]{10}$/;
 

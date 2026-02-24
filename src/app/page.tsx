@@ -1,7 +1,6 @@
  "use client";
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-
+import { motion, Variants } from 'framer-motion';
 import { HiArrowRight, HiShieldCheck, HiLightningBolt, HiSparkles, HiSearch } from 'react-icons/hi';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -28,7 +27,7 @@ export default function LandingPage() {
     }
   };
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -36,15 +35,20 @@ export default function LandingPage() {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { 
+        duration: 0.8, 
+        ease: "easeOut" as any 
+      } 
+    }
   };
 
   return (
     <div className="bg-[#FDFEFF] min-h-screen font-sans overflow-x-hidden selection:bg-sky-100 selection:text-sky-600">
-      
-      
       <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
         isScrolled ? 'py-4 px-4' : 'py-8 px-6'
       }`}>
@@ -95,7 +99,6 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      
       <section className="relative pt-60 pb-40 px-6 overflow-hidden">
         <motion.div 
           animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
@@ -137,7 +140,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-     
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
@@ -163,7 +165,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* --- FOOTER --- */}
       <footer className="bg-slate-900 pt-32 pb-16 text-white rounded-t-[5rem]">
         <div className="max-w-7xl mx-auto px-10 text-center">
            <div className="flex items-center justify-center gap-3 mb-8">
@@ -171,7 +172,7 @@ export default function LandingPage() {
               <span className="text-2xl font-black tracking-tighter">PearlThought</span>
            </div>
            <p className="text-slate-500 text-[10px] font-black uppercase tracking-[5px]">
-            © 2026 PearlThought Healthcare. Redefining medical access.
+             © 2026 PearlThought Healthcare. Redefining medical access.
           </p>
         </div>
       </footer>

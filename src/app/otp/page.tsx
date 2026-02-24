@@ -31,17 +31,17 @@ export default function OTPPage() {
     const actualOtp = localStorage.getItem('validOtp');
     
     if (enteredOtp === actualOtp) {
-      // --- LOGIC FIX: Get Name instead of Number ---
+     
       const contact = localStorage.getItem('tempLoginContact');
       const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
       
-      // User dhundo contact match karke
+      
       const user = registeredUsers.find((u: any) => u.contact === contact);
 
       if (user) {
-        localStorage.setItem('userLogin', user.name); // NAAM SAVE HO RAHA HAI
+        localStorage.setItem('userLogin', user.name); 
       } else {
-        localStorage.setItem('userLogin', contact || 'User'); // Fallback
+        localStorage.setItem('userLogin', contact || 'User'); 
       }
 
       localStorage.removeItem('validOtp');
@@ -56,7 +56,7 @@ export default function OTPPage() {
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-[#FDFEFF] flex flex-col p-8 font-sans relative overflow-hidden">
-      {/* Background Glow */}
+      
       <div className="absolute top-[-10%] right-[-10%] w-[300px] h-[300px] bg-sky-100/50 rounded-full blur-[80px] -z-10" />
 
       <motion.button 
@@ -112,7 +112,7 @@ export default function OTPPage() {
         Verify Identity
       </motion.button>
 
-      {/* Modern Custom Keypad */}
+   
       <div className="grid grid-cols-3 gap-y-2 mt-auto pb-6">
         {keypadNumbers.map((num, i) => (
           <motion.button 

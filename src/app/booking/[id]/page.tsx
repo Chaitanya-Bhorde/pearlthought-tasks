@@ -79,7 +79,7 @@ export default function BookingPage() {
       <div className="px-6 -mt-10 relative z-20">
         <AnimatePresence mode="wait">
           {!isSelectingSlot ? (
-            /* STEP 1: DOCTOR DETAILS */
+            
             <motion.div 
               key="details"
               initial={{ opacity: 0, y: 20 }}
@@ -124,7 +124,7 @@ export default function BookingPage() {
               </motion.button>
             </motion.div>
           ) : (
-            /* STEP 2: SLOT SELECTION */
+           
             <motion.div 
               key="slots"
               initial={{ opacity: 0, x: 20 }}

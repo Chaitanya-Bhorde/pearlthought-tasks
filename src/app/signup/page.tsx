@@ -20,10 +20,10 @@ export default function SignUpPage() {
       return;
     }
 
-    // --- Save User Data ---
+    
     const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
     
-    // Check if user already exists
+    
     const userExists = existingUsers.some((u: any) => u.contact === formData.contact);
 
     if (!userExists) {
@@ -32,7 +32,7 @@ export default function SignUpPage() {
       localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
     }
 
-    // Registration successful - Redirect to Login
+    
     setTimeout(() => {
       setLoading(false);
       router.push('/login');

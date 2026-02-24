@@ -19,7 +19,7 @@ function CalendarContent() {
 
   return (
     <div className="max-w-md mx-auto bg-[#F8FAFF] min-h-screen font-sans pb-32 pt-20 overflow-x-hidden">
-      {/* Premium Header */}
+      
       <div className="px-7 py-6 flex items-center gap-6 bg-white/80 backdrop-blur-xl border-b border-slate-100 sticky top-0 z-50 shadow-[0_2px_15px_-5px_rgba(0,0,0,0.05)]">
         <motion.button 
           whileHover={{ scale: 1.1 }}
@@ -35,7 +35,7 @@ function CalendarContent() {
         </div>
       </div>
 
-      {/* Modern Month Scrollbar */}
+      
       <div className="mt-8 px-4">
         <div className="flex overflow-x-auto gap-3 no-scrollbar py-4 px-2 bg-slate-200/30 backdrop-blur-md rounded-[2.5rem] border border-white/50 shadow-inner">
           {MONTHS.map(m => (
@@ -59,7 +59,7 @@ function CalendarContent() {
       </div>
 
       <div className="px-6 space-y-8 mt-10">
-        {/* Calendar Grid Card */}
+       
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,7 +112,7 @@ function CalendarContent() {
           </div>
         </motion.div>
         
-        {/* Info Card */}
+       
         <div className="bg-slate-900 p-8 rounded-[2.5rem] shadow-2xl shadow-slate-200 border border-slate-800 relative overflow-hidden group">
            <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-sky-500/20 transition-all duration-700" />
            <p className="text-[10px] font-black text-sky-400 uppercase tracking-[3px] mb-3">Schedule Summary</p>

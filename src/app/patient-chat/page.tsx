@@ -21,7 +21,7 @@ export default function PatientChat() {
     scrollToBottom();
   }, [messages, isTyping]);
 
-  // --- SMART BOT LOGIC ---
+  
   const getSmartResponse = (userText: string) => {
     const text = userText.toLowerCase();
     
@@ -41,7 +41,7 @@ export default function PatientChat() {
       return "Headaches can be caused by stress, dehydration, or eye strain. Drink some water and rest. If it's severe, consult our specialist.";
     }
     
-    // Default Fallback
+    
     return "I've noted your concern: '" + userText + "'. A doctor will review this during your consultation. Anything else?";
   };
 
@@ -54,7 +54,7 @@ export default function PatientChat() {
     setInput('');
     setIsTyping(true);
 
-    // Simulated Delay for "Thinking"
+    
     setTimeout(() => {
       const responseText = getSmartResponse(userQuery);
       const botMsg = { 
@@ -69,7 +69,7 @@ export default function PatientChat() {
 
   return (
     <div className="max-w-md mx-auto bg-[#F8FAFF] h-screen flex flex-col font-sans overflow-hidden">
-      {/* Header */}
+     
       <div className="p-6 pt-12 bg-white border-b border-slate-100 flex items-center gap-4 shadow-sm">
         <button onClick={() => router.back()} className="p-2 hover:bg-slate-50 rounded-xl transition-all">
           <ChevronLeft size={22} className="text-slate-800" />
@@ -88,7 +88,7 @@ export default function PatientChat() {
         </div>
       </div>
 
-      {/* Chat Area */}
+     
       <div className="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
         {messages.map((msg) => (
           <motion.div 
@@ -118,7 +118,7 @@ export default function PatientChat() {
         <div ref={chatEndRef} />
       </div>
 
-      {/* Input Area */}
+      
       <div className="p-6 bg-white border-t border-slate-50">
         <div className="relative flex items-center gap-3">
           <input 
