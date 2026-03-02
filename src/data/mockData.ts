@@ -1,7 +1,7 @@
  export const doctors = [
   {
     id: '1',
-    name: 'Dr. Kumar Das',
+    name: 'Kumar Das',
     specialty: 'Ophthalmologist',
     education: 'MBBS, MS (Surgeon)',
     rating: 4.8,
@@ -13,7 +13,7 @@
   },
   {
     id: '2',
-    name: 'Dr. Aditi Sharma',
+    name: 'Aditi Sharma',
     specialty: 'Dermatologist',
     education: 'MBBS, MD (Dermatology)',
     rating: 4.9,
@@ -25,7 +25,7 @@
   },
   {
     id: '3',
-    name: 'Dr. Sameer Khan',
+    name: 'Sameer Khan',
     specialty: 'Neurologist',
     education: 'MBBS, MD, DM',
     rating: 5.0,
@@ -37,7 +37,7 @@
   },
   {
     id: '4',
-    name: 'Dr. Neha Gupta',
+    name: 'Neha Gupta',
     specialty: 'Pediatrician',
     education: 'MBBS, DCH',
     rating: 4.7,
@@ -49,7 +49,7 @@
   },
   {
     id: '5',
-    name: 'Dr. Sarah Wilson',
+    name: 'Sarah Wilson',
     specialty: 'Cardiologist',
     education: 'MD, Cardiology',
     rating: 4.9,

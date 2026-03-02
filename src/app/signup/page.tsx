@@ -1,38 +1,32 @@
  "use client";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { HiOutlineUser, HiOutlineMail, HiSparkles } from 'react-icons/hi';
+import { HiOutlineUser, HiOutlineMail, HiSparkles, HiUser, HiUserGroup } from 'react-icons/hi';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function SignUpPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [role, setRole] = useState<'Patient' | 'Doctor'>('Patient');
   const [formData, setFormData] = useState({ fullName: '', contact: '' });
 
   const handleSignUp = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+    const userExists = existingUsers.find((u: any) => u.contact === formData.contact);
 
-    if (formData.fullName.length < 3) {
-      alert("Please enter your full name");
+    if (userExists) {
+      alert("User already exists!");
       setLoading(false);
+      router.push('/login');
       return;
     }
 
-    
-    const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    
-    
-    const userExists = existingUsers.some((u: any) => u.contact === formData.contact);
+    existingUsers.push({ contact: formData.contact.toLowerCase(), name: formData.fullName, role });
+    localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
 
-    if (!userExists) {
-      const newUser = { contact: formData.contact, name: formData.fullName, role: 'Patient' };
-      existingUsers.push(newUser);
-      localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
-    }
-
-    
     setTimeout(() => {
       setLoading(false);
       router.push('/login');
@@ -40,41 +34,61 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FDFEFF] relative overflow-hidden font-sans">
-      <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-sky-100/40 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-indigo-50/50 rounded-full blur-[100px]" />
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500" />
+      
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full max-w-[460px]">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 mb-4">
+            <HiSparkles size={24} />
+          </div>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Create your account</h1>
+          <p className="text-slate-500 mt-2 font-medium">Join PearlThought medical network</p>
+        </div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-[500px] px-6 relative z-10">
-        <div className="bg-white/80 backdrop-blur-xl shadow-[0_40px_80px_-15px_rgba(0,0,0,0.05)] rounded-[4rem] p-10 md:p-14 border border-white/50">
-          
-          <div className="text-center mb-12">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-16 h-16 bg-sky-500 rounded-3xl flex items-center justify-center text-white mx-auto mb-6 shadow-xl shadow-sky-200">
-              <HiSparkles size={30} />
-            </motion.div>
-            <h1 className="text-4xl font-black text-slate-900 tracking-tighter uppercase italic leading-none">Create<br/>Account</h1>
-            <p className="text-slate-400 text-[10px] font-black mt-4 uppercase tracking-[3px]">Start your healthcare journey</p>
+        <div className="grid grid-cols-2 gap-3 mb-8">
+          {['Patient', 'Doctor'].map((r) => (
+            <button 
+              key={r} 
+              onClick={() => setRole(r as any)} 
+              className={`py-3 px-4 rounded-xl border text-sm font-bold transition-all ${
+                role === r ? 'border-sky-500 bg-sky-50 text-sky-700' : 'border-slate-200 text-slate-500 hover:bg-slate-50'
+              }`}
+            >
+              {r}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleSignUp} className="space-y-4">
+          <div className="relative">
+            <HiOutlineUser className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <input 
+              required 
+              placeholder="Full Name" 
+              className="w-full pl-11 pr-4 py-3.5 bg-white border border-slate-200 rounded-xl outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-500/5 transition-all text-sm" 
+              onChange={(e) => setFormData({...formData, fullName: e.target.value})} 
+            />
           </div>
 
-          <form onSubmit={handleSignUp} className="space-y-5">
-            <div className="relative group">
-              <HiOutlineUser className="absolute left-7 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-sky-500 transition-colors" size={22} />
-              <input required placeholder="FULL NAME" className="w-full pl-16 pr-8 py-5 bg-slate-50 border-2 border-transparent rounded-[2.2rem] outline-none focus:border-sky-400 focus:bg-white font-black text-xs tracking-widest transition-all uppercase" onChange={(e) => setFormData({...formData, fullName: e.target.value})} />
-            </div>
+          <div className="relative">
+            <HiOutlineMail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <input 
+              required 
+              placeholder="Email or Phone" 
+              className="w-full pl-11 pr-4 py-3.5 bg-white border border-slate-200 rounded-xl outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-500/5 transition-all text-sm" 
+              onChange={(e) => setFormData({...formData, contact: e.target.value})} 
+            />
+          </div>
 
-            <div className="relative group">
-              <HiOutlineMail className="absolute left-7 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-sky-500 transition-colors" size={22} />
-              <input required placeholder="EMAIL OR MOBILE" className="w-full pl-16 pr-8 py-5 bg-slate-50 border-2 border-transparent rounded-[2.2rem] outline-none focus:border-sky-400 focus:bg-white font-black text-xs tracking-widest transition-all uppercase" onChange={(e) => setFormData({...formData, contact: e.target.value})} />
-            </div>
+          <button type="submit" disabled={loading} className="w-full py-4 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-lg shadow-sky-200 transition-all active:scale-[0.98] disabled:opacity-70">
+            {loading ? "Creating account..." : "Get Started"}
+          </button>
+        </form>
 
-            <motion.button type="submit" whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }} disabled={loading} className="w-full py-6 bg-slate-900 text-white font-black rounded-[2.5rem] shadow-2xl shadow-slate-200 uppercase text-xs tracking-[4px] mt-6 flex items-center justify-center transition-all hover:bg-sky-500">
-              {loading ? "Registering..." : "Register & Login"}
-            </motion.button>
-          </form>
-
-          <p className="text-center mt-10 text-[10px] font-black uppercase tracking-[2px] text-slate-400">
-            Already a member? <Link href="/login" className="text-sky-500 ml-2 hover:underline italic">Login Now</Link>
-          </p>
-        </div>
+        <p className="text-center mt-8 text-sm text-slate-500">
+          Already have an account? <Link href="/login" className="text-sky-600 font-bold hover:text-sky-700">Login</Link>
+        </p>
       </motion.div>
     </div>
   );

@@ -1,179 +1,121 @@
  "use client";
 import React, { useState, useEffect } from 'react';
-import { motion, Variants } from 'framer-motion';
-import { HiArrowRight, HiShieldCheck, HiLightningBolt, HiSparkles, HiSearch } from 'react-icons/hi';
-import Link from 'next/link';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { HiArrowRight, HiShieldCheck, HiLightningBolt, HiSparkles, HiPlus, HiOutlineUserCircle, HiOutlineBriefcase } from 'react-icons/hi';
 import { useRouter } from 'next/navigation';
 
-export default function LandingPage() {
+export default function FinalLandingPage() {
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
 
   useEffect(() => {
-    const user = localStorage.getItem('userLogin');
-    if (user) setIsLoggedIn(true);
-
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleProtectedClick = (path: string) => {
-    if (!isLoggedIn) {
-      router.push('/login');
-    } else {
-      router.push(path);
-    }
-  };
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        duration: 0.8, 
-        ease: "easeOut" as any 
-      } 
-    }
-  };
-
   return (
-    <div className="bg-[#FDFEFF] min-h-screen font-sans overflow-x-hidden selection:bg-sky-100 selection:text-sky-600">
-      <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
-        isScrolled ? 'py-4 px-4' : 'py-8 px-6'
-      }`}>
-        <div className={`max-w-7xl mx-auto px-8 py-3 flex justify-between items-center transition-all duration-500 rounded-[2.5rem] ${
-          isScrolled ? 'bg-white/70 backdrop-blur-2xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.05)] border border-white/40' : 'bg-transparent'
-        }`}>
-          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => router.push('/')}>
-            <motion.div 
-              whileHover={{ rotate: 15, scale: 1.1 }}
-              className="w-11 h-11 bg-gradient-to-tr from-sky-600 to-sky-400 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-sky-200"
-            >
-              P
-            </motion.div>
-            <span className="text-2xl font-black text-slate-900 tracking-tighter group-hover:text-sky-500 transition-colors">PearlThought</span>
-          </div>
+    <div className="bg-white min-h-screen font-sans selection:bg-sky-100 selection:text-sky-900 overflow-x-hidden">
+      <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${isScrolled ? 'bg-white/60 backdrop-blur-xl border-b border-slate-100 py-3' : 'py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-2.5 cursor-pointer group" onClick={() => router.push('/')}>
+            <div className="w-10 h-10 bg-gradient-to-tr from-slate-900 to-slate-700 rounded-xl flex items-center justify-center text-white shadow-lg group-hover:shadow-sky-200 transition-all">
+              <HiPlus size={22} className="group-hover:rotate-90 transition-transform duration-500" />
+            </div>
+            <span className="text-2xl font-black text-slate-900 tracking-tighter">PearlThought</span>
+          </motion.div>
 
-          <div className="hidden md:flex items-center gap-10">
-            {['Doctors', 'Appointments', 'History'].map((item) => (
-              <button 
-                key={item}
-                onClick={() => handleProtectedClick(`/${item.toLowerCase()}`)}
-                className="text-[10px] font-black text-slate-500 hover:text-sky-500 transition-all uppercase tracking-[3px] relative group"
-              >
-                {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-sky-400 transition-all group-hover:w-full" />
-              </button>
-            ))}
-            
-            {!isLoggedIn ? (
-              <Link href="/login">
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-3.5 bg-slate-900 text-white rounded-full font-black text-[10px] uppercase tracking-[2px] shadow-2xl shadow-slate-200 hover:bg-sky-500 transition-all"
-                >
-                  Join Now
-                </motion.button>
-              </Link>
-            ) : (
-              <button 
-                onClick={() => { localStorage.removeItem('userLogin'); setIsLoggedIn(false); }}
-                className="px-8 py-3.5 bg-red-50 text-red-500 rounded-full font-black text-[10px] uppercase tracking-[2px] hover:bg-red-500 hover:text-white transition-all border border-red-100"
-              >
-                Logout
-              </button>
-            )}
+          <div className="hidden md:flex items-center gap-4">
+            <button onClick={() => router.push('/login')} className="px-6 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Sign In</button>
+            <button onClick={() => router.push('/signup')} className="px-6 py-3 bg-slate-900 text-white rounded-2xl text-sm font-bold hover:bg-sky-600 hover:shadow-[0_0_30px_-5px_rgba(2,132,199,0.5)] transition-all active:scale-95">
+              Get Started
+            </button>
           </div>
         </div>
       </nav>
 
-      <section className="relative pt-60 pb-40 px-6 overflow-hidden">
-        <motion.div 
-          animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-sky-200/30 rounded-full blur-[140px] -z-10" 
-        />
-        <motion.div 
-          animate={{ x: [0, -40, 0], y: [0, 50, 0] }}
-          transition={{ duration: 12, repeat: Infinity }}
-          className="absolute bottom-[10%] left-[-5%] w-[500px] h-[500px] bg-purple-100/30 rounded-full blur-[140px] -z-10" 
-        />
+      <section className="relative pt-52 pb-32 px-6">
+        <motion.div style={{ y: y1 }} className="absolute inset-0 -z-10">
+          <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[60%] bg-sky-100/40 blur-[140px] rounded-full animate-pulse" />
+          <div className="absolute bottom-0 right-0 w-[40%] h-[50%] bg-indigo-100/30 blur-[120px] rounded-full" />
+        </motion.div>
 
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 bg-sky-50 border border-sky-100 rounded-full text-sky-600 text-[10px] font-black uppercase tracking-[3px] mb-8">
-              <HiSparkles className="animate-pulse" /> Future of Healthcare
-            </motion.div>
-
-            <motion.h1 variants={itemVariants} className="text-7xl md:text-[9rem] font-black text-slate-900 leading-[0.85] tracking-[-0.05em] mb-12">
-              Smart Health<br /> 
-              <span className="bg-gradient-to-r from-sky-500 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Scheduling.</span>
-            </motion.h1>
-
-            <motion.p variants={itemVariants} className="mt-12 text-slate-400 text-xl font-medium max-w-2xl mx-auto leading-relaxed italic">
-              Book specialists in seconds. Access your history securely. Experience healthcare that moves at your speed.
-            </motion.p>
+        <div className="max-w-5xl mx-auto text-center relative">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: "easeOut" }}>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-100 text-sky-600 text-[10px] font-black uppercase tracking-[2px] mb-10 shadow-sm">
+              <HiSparkles className="animate-bounce" /> <span>The Future of Care</span>
+            </div>
             
-            <motion.div variants={itemVariants} className="mt-16 flex flex-col md:flex-row justify-center items-center gap-6">
-              <motion.button 
-                whileHover={{ scale: 1.05, y: -5 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => handleProtectedClick('/home')}
-                className="px-12 py-7 bg-sky-500 text-white font-black rounded-[2.5rem] hover:bg-slate-900 transition-all shadow-xl uppercase text-xs tracking-[4px] flex items-center gap-4 group"
-              >
-                Start Booking <HiArrowRight size={22} className="group-hover:translate-x-2 transition-transform" />
+            <h1 className="text-6xl md:text-[90px] font-black text-slate-900 tracking-[calc(-0.05em)] leading-[0.9] mb-10">
+              Healthcare <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-blue-500 to-indigo-400">reimagined.</span>
+            </h1>
+
+            <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
+              Seamless ecosystem for doctors and patients. Experience instant bookings and secure digital prescriptions.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <motion.button whileHover={{ scale: 1.05, y: -5 }} whileTap={{ scale: 0.95 }} onClick={() => router.push('/login')} className="w-full sm:w-auto px-10 py-5 bg-slate-900 text-white rounded-[2rem] font-bold flex items-center justify-center gap-3 hover:bg-sky-600 transition-all shadow-2xl shadow-slate-200">
+                Start Now <HiArrowRight />
               </motion.button>
-            </motion.div>
+              <button className="w-full sm:w-auto px-10 py-5 bg-white text-slate-900 border-2 border-slate-100 rounded-[2rem] font-bold hover:border-sky-200 transition-all shadow-sm">
+                Watch Demo
+              </button>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8">
           {[
-            { icon: <HiLightningBolt size={30}/>, title: "Instant Access", desc: "No queues. Book your doctor in under 30 seconds." },
-            { icon: <HiShieldCheck size={30}/>, title: "Highly Secure", desc: "Your data is encrypted with military-grade protocols." },
-            { icon: <HiSearch size={30}/>, title: "Precision Search", desc: "Find the exact specialist based on ratings and proximity." }
-          ].map((feature, i) => (
+            { 
+              role: 'Specialists', 
+              icon: <HiOutlineBriefcase size={32} />, 
+              color: 'sky', 
+              desc: 'Set your hours, manage records, and provide consultations with a pro dashboard.',
+              bg: 'bg-white',
+              text: 'text-slate-900'
+            },
+            { 
+              role: 'Patients', 
+              icon: <HiOutlineUserCircle size={32} />, 
+              color: 'indigo', 
+              desc: 'Book top specialists in seconds and track your medical history securely.',
+              bg: 'bg-slate-900',
+              text: 'text-white'
+            }
+          ].map((item, idx) => (
             <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="p-10 rounded-[3rem] bg-[#F8FAFC] border border-slate-50 hover:bg-white hover:shadow-2xl transition-all group"
+              key={idx}
+              whileHover={{ y: -12, scale: 1.02 }}
+              className={`group p-12 rounded-[4rem] ${item.bg} border border-slate-100 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] transition-all cursor-pointer`}
+              onClick={() => router.push('/signup')}
             >
-              <div className="w-16 h-16 bg-white rounded-[1.8rem] flex items-center justify-center text-sky-500 shadow-sm mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all duration-500">
-                {feature.icon}
+              <div className={`w-16 h-16 rounded-[1.5rem] flex items-center justify-center mb-8 ${idx === 0 ? 'bg-sky-50 text-sky-600 group-hover:bg-sky-600' : 'bg-slate-800 text-sky-400 group-hover:bg-sky-400'} group-hover:text-white transition-all duration-500`}>
+                {item.icon}
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-4 tracking-tight">{feature.title}</h3>
-              <p className="text-slate-400 font-medium italic">{feature.desc}</p>
+              <h3 className={`text-3xl font-black ${item.text} mb-4 tracking-tight`}>For {item.role}</h3>
+              <p className={`${idx === 0 ? 'text-slate-500' : 'text-slate-400'} mb-10 text-lg leading-relaxed font-medium`}>{item.desc}</p>
+              <div className={`flex items-center gap-3 font-black text-sm uppercase tracking-widest ${idx === 0 ? 'text-sky-600' : 'text-sky-400'}`}>
+                Explore <HiArrowRight className="group-hover:translate-x-2 transition-transform" />
+              </div>
             </motion.div>
           ))}
         </div>
       </section>
 
-      <footer className="bg-slate-900 pt-32 pb-16 text-white rounded-t-[5rem]">
-        <div className="max-w-7xl mx-auto px-10 text-center">
-           <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white font-black text-xl">P</div>
-              <span className="text-2xl font-black tracking-tighter">PearlThought</span>
-           </div>
-           <p className="text-slate-500 text-[10px] font-black uppercase tracking-[5px]">
-             © 2026 PearlThought Healthcare. Redefining medical access.
-          </p>
+      <footer className="bg-slate-50 border-t border-slate-100 py-20">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <div className="flex justify-center gap-10 text-slate-400 font-bold text-xs uppercase tracking-[3px] mb-12">
+            <span className="hover:text-sky-600 cursor-pointer transition-colors">Security</span>
+            <span className="hover:text-sky-600 cursor-pointer transition-colors">Privacy</span>
+            <span className="hover:text-sky-600 cursor-pointer transition-colors">Support</span>
+          </div>
+          <p className="text-slate-400 text-[10px] font-black uppercase tracking-[5px]">© 2026 PearlThought Healthcare</p>
         </div>
       </footer>
     </div>
