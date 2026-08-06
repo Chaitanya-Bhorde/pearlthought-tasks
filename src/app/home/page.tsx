@@ -2,18 +2,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  HiOutlineCalendar, HiOutlineBell, HiOutlineLogout, HiOutlinePencil, HiX, 
-  HiOutlineDocumentText, HiOutlineBookmark, HiOutlineChatAlt2, HiOutlineHeart, 
-  HiOutlineClipboardList, HiOutlineBeaker, HiOutlineExclamation, HiOutlineUpload, 
-  HiOutlineShieldCheck, HiOutlineUserCircle, HiOutlineClock, HiOutlineStar, HiOutlinePaperClip, HiOutlineEye, HiOutlineTrash, HiOutlineRefresh
+  HiOutlineBell, HiOutlineLogout, HiOutlineShieldCheck, HiOutlineUserCircle, HiOutlineHeart, 
+  HiOutlineStar, HiX, HiOutlineCalendar, HiOutlineClock, HiOutlineDocumentText, HiOutlineRefresh, HiOutlineTrash, HiOutlineSearch, HiOutlineBeaker, HiOutlineExclamation, HiOutlineDocumentDownload
 } from 'react-icons/hi';
+import { ShieldCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-
-const initialDoctors = [
-  { id: '1', name: 'Kumar Das', specialty: 'Ophthalmologist', rating: 4.8, image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=800' },
-  { id: '2', name: 'Aditi Sharma', specialty: 'Dermatologist', rating: 4.9, image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=800' },
-  { id: '3', name: 'Sameer Khan', specialty: 'Neurologist', rating: 5.0, image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=800' }
-];
 
 export default function PatientDashboard() {
   const router = useRouter();
@@ -34,145 +27,93 @@ export default function PatientDashboard() {
 
   useEffect(() => { fetchGlobalData(); const interval = setInterval(fetchGlobalData, 3000); return () => clearInterval(interval); }, [fetchGlobalData]);
 
-  const removeNotif = (id: string) => {
-    const updated = notifs.filter(n => n.id !== id);
-    setNotifs(updated);
-    localStorage.setItem(`notifs_${user?.contact}`, JSON.stringify(updated));
-  };
-
-  if (!isLoaded || !user) return <div className="h-screen flex items-center justify-center font-black text-blue-600 animate-pulse bg-white tracking-[10px] uppercase">Secure PHR Vault...</div>;
+  if (!isLoaded || !user) return <div className="h-screen flex items-center justify-center font-bold text-blue-600 animate-pulse bg-white tracking-[12px] uppercase italic font-black">Decrypting PHR Vault...</div>;
 
   return (
-    <div className="min-h-screen bg-[#F4F7FE] text-slate-800 font-sans text-left text-sm selection:bg-blue-600 selection:text-white">
-      <nav className="fixed top-0 w-full z-[100] bg-white/80 backdrop-blur-2xl border-b border-slate-200/60 px-6 py-2 shadow-sm">
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-left text-sm font-sans uppercase font-black">
-          <div className="flex items-center gap-10">
-            <div className="flex items-center gap-2 cursor-pointer text-left" onClick={() => setActiveTab('Doctors')}>
-              <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20"><HiOutlineShieldCheck size={24}/></div>
-              <span className="text-xl font-black text-slate-900 tracking-tighter leading-none text-left uppercase">PearlThought.</span>
+    <div className="min-h-screen bg-[#F4F7FE] text-slate-800 font-sans selection:bg-blue-600 selection:text-white font-black uppercase italic">
+      <nav className="fixed top-0 w-full z-[100] bg-white/70 backdrop-blur-md border-b border-slate-200 px-6 py-3 shadow-sm font-black uppercase italic">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <div className="flex items-center gap-8 font-black uppercase italic">
+            <div className="flex items-center gap-2 cursor-pointer group font-black uppercase italic" onClick={() => setActiveTab('Doctors')}>
+              <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg font-black uppercase italic"><HiOutlineShieldCheck size={22}/></div>
+              <span className="text-xl font-black text-slate-900 tracking-tighter uppercase font-black uppercase italic">PearlThought.</span>
             </div>
-            <div className="hidden lg:flex gap-1 bg-slate-200/40 p-1 rounded-2xl text-left">
+            <div className="hidden lg:flex gap-1 bg-slate-200/30 p-1 rounded-xl font-black uppercase italic">
               {['Doctors', 'Appointments', 'Calendar', 'Profile'].map((tab) => (
-                <button key={`pt-nav-tab-${tab}`} onClick={() => setActiveTab(tab)} className={`px-8 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${activeTab === tab ? 'bg-white text-blue-600 shadow-xl shadow-blue-500/10' : 'text-slate-500 hover:text-slate-900'}`}>{tab}</button>
+                <button key={tab} onClick={() => setActiveTab(tab)} className={`px-6 py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all duration-300 ${activeTab === tab ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>{tab}</button>
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-6 text-left">
-            <div onClick={() => setActiveTab('Notifications')} className="relative p-2.5 bg-white border border-slate-200 rounded-2xl cursor-pointer hover:shadow-lg transition-all active:scale-90">
-              <HiOutlineBell size={22} className={activeTab === 'Notifications' ? 'text-blue-600' : 'text-slate-500'} />
-              {notifs.length > 0 && <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full animate-bounce" />}
+          <div className="flex items-center gap-4 font-black uppercase italic">
+            <div onClick={() => setActiveTab('Notifications')} className="relative p-2.5 hover:bg-slate-100 rounded-xl cursor-pointer transition-all font-black uppercase italic">
+              <HiOutlineBell size={22} className={activeTab === 'Notifications' ? 'text-blue-600' : 'text-slate-400'} />
+              {notifs.length > 0 && <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white animate-bounce" />}
             </div>
-            <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.contact}`} className="w-11 h-11 rounded-2xl bg-blue-50 border-2 border-white shadow-xl cursor-pointer hover:rotate-6 transition-transform" onClick={() => setActiveTab('Profile')} alt="pfp" />
-            <HiOutlineLogout onClick={() => { localStorage.removeItem('userLogin'); router.push('/'); }} className="text-slate-400 cursor-pointer hover:text-red-500 transition-colors" size={24}/>
+            <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.contact}`} className="w-10 h-10 rounded-xl border border-slate-200 cursor-pointer shadow-sm hover:scale-105 transition-all font-black uppercase italic" onClick={() => setActiveTab('Profile')} />
+            <HiOutlineLogout onClick={() => { localStorage.removeItem('userLogin'); router.push('/'); }} className="text-slate-400 cursor-pointer hover:text-red-500 transition-colors ml-2 font-black uppercase italic" size={24}/>
           </div>
         </div>
       </nav>
 
-      <main className="pt-28 pb-20 px-6 max-w-7xl mx-auto">
+      <main className="pt-24 pb-20 px-6 max-w-7xl mx-auto font-black uppercase italic">
         <AnimatePresence mode="wait">
-          {activeTab === 'Doctors' && <DoctorsModule router={router} key="p-docs-mod" />}
-          {activeTab === 'Appointments' && <AppointmentsModule user={user} router={router} key="p-apps-mod" />}
-          {activeTab === 'Profile' && <MedicalVault user={user} setUser={setUser} key="p-vault-mod" />}
-          {activeTab === 'Calendar' && <PatientTimeline key="p-timeline-mod" />}
-          {activeTab === 'Notifications' && <NotificationModule notifs={notifs} removeNotif={removeNotif} key="p-notifs-mod" />}
+          {activeTab === 'Doctors' && <DoctorsModule router={router} key="p-docs" />}
+          {activeTab === 'Appointments' && <AppointmentsModule user={user} router={router} key="p-apps" />}
+          {activeTab === 'Profile' && <MedicalVault user={user} setUser={setUser} key="p-vault" />}
+          {activeTab === 'Calendar' && <PatientTimeline key="p-timeline" />}
+          {activeTab === 'Notifications' && <NotificationModule notifs={notifs} removeNotif={(id:any)=>{
+            const updated = notifs.filter(n => n.id !== id);
+            localStorage.setItem(`notifs_${user?.contact}`, JSON.stringify(updated));
+            fetchGlobalData();
+          }} key="p-notifs" />}
         </AnimatePresence>
       </main>
     </div>
   );
 }
 
-function MedicalVault({ user, setUser }: any) {
-  const sections = [
-    { id: 'personal', label: 'Identity Vault', icon: <HiOutlineUserCircle/>, bg: 'bg-blue-50', c: 'text-blue-600', b: 'border-blue-100' },
-    { id: 'physical', label: 'Anthropometric Measurements', icon: <HiOutlineHeart/>, bg: 'bg-emerald-50', c: 'text-emerald-600', b: 'border-emerald-100' },
-    { id: 'lifestyle', label: 'Addictions', icon: <HiOutlineStar/>, bg: 'bg-indigo-50', c: 'text-indigo-600', b: 'border-indigo-100' },
-    { id: 'insurance', label: 'clinical Cover', icon: <HiOutlineShieldCheck/>, bg: 'bg-amber-50', c: 'text-amber-600', b: 'border-amber-100' },
-    { id: 'medical', label: 'Conditions', icon: <HiOutlineExclamation/>, bg: 'bg-red-50', c: 'text-red-600', b: 'border-red-100' },
-    { id: 'allergies', label: 'Sensitivities', icon: <HiOutlineBeaker/>, bg: 'bg-yellow-50', c: 'text-yellow-600', b: 'border-yellow-100' }
-  ];
-
-  const [data, setData] = useState<any>(user.medicalProfile || {
-    personal: { Age: '25', Gender: 'Male', Blood_Group: 'A+' },
-    physical: { Height: '175cm', Weight: '70kg', BMI: '22.8' },
-    lifestyle: { Smoking: 'No', Alcohol: 'No' },
-    insurance: { Provider: 'HealthSure', Number: 'PH-9921' },
-    medical: { Condition_Summary: 'Normal' },
-    allergies: { Sensitivities: 'None' },
-    docs: { filename: '', uploaded: false }
-  });
-
-  const saveVault = () => {
-    const updated = { ...user, medicalProfile: data };
-    const all = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    localStorage.setItem('registeredUsers', JSON.stringify(all.map((u:any)=>u.contact === user.contact ? updated : u)));
-    localStorage.setItem('userLogin', JSON.stringify(updated));
-    setUser(updated); alert("Vault Synced! ✅");
-  };
-
-  return (
-    <div className="max-w-6xl mx-auto space-y-10 text-left font-sans">
-      <div className="flex justify-between items-center mb-8 px-4 text-left">
-         <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase text-left">PHR clinical Vault</h3>
-         <button onClick={saveVault} className="px-12 py-4 bg-blue-600 text-white rounded-[2rem] font-black text-[11px] uppercase tracking-[4px] shadow-2xl hover:bg-blue-700 transition-all">Push to cloud</button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-        {sections.map(s => (
-          <div key={s.id} className={`bg-white border ${s.b} p-8 rounded-[3.5rem] shadow-xl shadow-blue-900/5 relative group transition-all hover:scale-[1.02] text-left`}>
-             <div className={`${s.bg} ${s.c} w-10 h-10 rounded-xl flex items-center justify-center mb-6 shadow-inner`}>{s.icon}</div>
-             <h4 className="text-sm font-black text-slate-800 mb-6 tracking-tight leading-none text-left uppercase">{s.label}</h4>
-             <div className="space-y-4 text-left">
-                {Object.entries(data[s.id] || {}).map(([k, v]: any) => (
-                  <div key={k} className="flex justify-between items-center border-b border-slate-50 pb-2 text-left">
-                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest text-left">{k.replace('_', ' ')}:</p>
-                     <input value={v} onChange={(e)=>{
-                        const newData = {...data}; newData[s.id][k] = e.target.value; setData(newData);
-                     }} className={`text-right bg-transparent border-none outline-none text-xs font-black ${s.c} w-1/2 p-0 focus:ring-0`} />
-                  </div>
-                ))}
-             </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="bg-white border p-12 rounded-[4rem] flex flex-col items-center border-dashed border-slate-200 shadow-xl shadow-blue-900/5 text-center">
-          <HiOutlineUpload size={50} className="text-blue-200 mb-6" />
-          <input type="file" id="patient-vault-final-v4" className="hidden" onChange={e => { const newData = {...data}; newData.docs = { filename: e.target.files?.[0]?.name, uploaded: true }; setData(newData); }} />
-          <div className="flex gap-4">
-             <label htmlFor="patient-vault-final-v4" className="px-16 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-[12px] cursor-pointer hover:bg-blue-600 transition-all uppercase tracking-[4px] shadow-2xl">Browse files</label>
-             {data.docs?.uploaded && <button onClick={()=>alert(`Opening: ${data.docs.filename}`)} className="p-5 bg-emerald-50 text-emerald-600 rounded-[2rem] shadow-lg hover:bg-emerald-600 hover:text-white transition-all"><HiOutlineEye size={24}/></button>}
-          </div>
-          {data.docs?.uploaded && <div className="mt-8 flex items-center gap-3 bg-blue-50 px-6 py-2 rounded-2xl text-blue-600 font-black text-xs uppercase tracking-widest animate-pulse font-sans"><HiOutlinePaperClip size={18}/> Encrypted PHR Link established</div>}
-      </div>
-    </div>
-  );
-}
-
 function DoctorsModule({ router }: any) {
   const [doctors, setDoctors] = useState<any[]>([]);
+  const [search, setSearch] = useState("");
+  const [spec, setSpec] = useState("All");
+
   useEffect(() => {
     const registered = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
     const dynamic = registered.filter((u: any) => u.role === 'Doctor').map((d: any) => ({
-      id: d.contact, name: d.name, specialty: d.specialty || 'General Practitioner', image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${d.contact}`, rating: 5.0, exp: d.exp || 'Qualified', fee: d.fee || '₹800'
+      id: d.contact, name: d.name, specialty: d.specialty || 'General Practitioner', image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${d.contact}`, rating: 5.0, fee: d.fee || '₹800'
     }));
-    setDoctors([...initialDoctors, ...dynamic]);
+    setDoctors(dynamic);
   }, []);
+
+  const filtered = doctors.filter(d => (spec === "All" || d.specialty === spec) && d.name.toLowerCase().includes(search.toLowerCase()));
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left font-sans font-black">
-      {doctors.map(dr => (
-        <motion.div key={dr.id} whileHover={{ y: -12 }} className="bg-white border border-slate-100 rounded-[3.5rem] p-8 shadow-xl shadow-blue-900/5 transition-all text-left group">
-          <div className="relative mb-8 text-left">
-             <img src={dr.image} className="w-full h-44 rounded-[2.5rem] object-cover shadow-inner bg-slate-50" alt="dr" />
-             <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1.5 rounded-2xl flex items-center gap-1.5 shadow-xl font-sans"><HiOutlineStar className="text-amber-500" size={16}/><span className="text-xs font-black">{dr.rating}</span></div>
-          </div>
-          <h3 className="text-xl font-black text-slate-900 tracking-tighter leading-none mb-2 text-left uppercase">Dr. {dr.name}</h3>
-          <p className="text-[11px] text-blue-600 font-black uppercase tracking-[3px] mb-3 text-left font-sans">{dr.specialty}</p>
-          <div className="flex gap-4 text-[9px] font-black text-slate-400 uppercase tracking-widest mb-8 text-left font-sans">
-             <span>{dr.exp} Experience</span> • <span>{dr.fee} Fee</span>
-          </div>
-          <button onClick={() => router.push(`/booking/${dr.id}`)} className="w-full py-5 bg-slate-900 text-white rounded-[2rem] font-black text-[11px] uppercase tracking-[4px] hover:bg-blue-600 shadow-2xl transition-all font-sans">View Schedule</button>
-        </motion.div>
-      ))}
+    <div className="space-y-10 font-black uppercase italic">
+      <div className="flex flex-col md:flex-row gap-4 bg-white p-6 rounded-3xl shadow-sm border border-slate-200 relative overflow-hidden font-black uppercase italic text-left">
+         <div className="relative flex-1">
+            <HiOutlineSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-blue-600" size={22}/>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search Specialized Practitioners..." className="w-full pl-14 pr-6 py-4 bg-slate-50 border-none rounded-2xl outline-none text-xs font-black uppercase italic tracking-tight focus:ring-4 ring-blue-50 transition-all shadow-inner" />
+         </div>
+         <select value={spec} onChange={e=>setSpec(e.target.value)} className="bg-slate-50 px-8 py-4 rounded-2xl font-black text-[9px] uppercase tracking-widest cursor-pointer border-none text-slate-700 shadow-inner font-black uppercase italic">
+            <option value="All">Global Specialist</option>
+            <option>Ophthalmologist</option>
+            <option>Dermatologist</option>
+         </select>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left font-black uppercase italic">
+        {filtered.map(dr => (
+          <motion.div key={dr.id} whileHover={{ y: -6 }} className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm hover:shadow-blue-200/20 transition-all group">
+            <img src={dr.image} className="w-full h-32 rounded-2xl object-cover bg-slate-50 shadow-inner border border-slate-100 mb-5" alt="dr" />
+            <h3 className="text-sm font-black text-slate-900 leading-tight">Dr. {dr.name}</h3>
+            <p className="text-[8px] text-blue-600 font-black tracking-[3px] mt-1 bg-blue-50 px-3 py-0.5 rounded-full inline-block">{dr.specialty}</p>
+            <div className="mt-5 pt-5 border-t border-slate-50 flex items-center justify-between">
+               <div><p className="text-[7px] text-slate-400 tracking-[2px]">SESSION_FEE</p><p className="text-xs font-black text-slate-800">{dr.fee}</p></div>
+               <button onClick={() => router.push(`/booking/${dr.id}`)} className="p-3 bg-slate-900 text-white rounded-xl hover:bg-blue-600 shadow-md transition-all active:scale-90"><ShieldCheck size={20}/></button>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -196,70 +137,55 @@ function AppointmentsModule({ user, router }: any) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleAction = (id: string, docId: string, type: 'cancel' | 'reschedule') => {
-    const confirmMsg = type === 'cancel' ? "Cancel this appointment permanently?" : "Reschedule this appointment? (Old slot will be freed)";
-    if (!window.confirm(confirmMsg)) return;
-
-    const allApps = JSON.parse(localStorage.getItem('userAppointments') || '[]');
-    const drApps = JSON.parse(localStorage.getItem(`dr_appointments_${docId}`) || '[]');
-
-    if (type === 'cancel') {
-      const updatedP = allApps.map((a: any) => a.id === id ? { ...a, status: 'Canceled' } : a);
-      const updatedD = drApps.map((a: any) => a.id === id ? { ...a, status: 'Canceled' } : a);
-      localStorage.setItem('userAppointments', JSON.stringify(updatedP));
-      localStorage.setItem(`dr_appointments_${docId}`, JSON.stringify(updatedD));
-      setApps(updatedP);
-    } else {
-      const cleanedP = allApps.filter((a: any) => a.id !== id);
-      const cleanedD = drApps.filter((a: any) => a.id !== id);
-      localStorage.setItem('userAppointments', JSON.stringify(cleanedP));
-      localStorage.setItem(`dr_appointments_${docId}`, JSON.stringify(cleanedD));
-      router.push(`/booking/${docId}`);
-    }
-  };
-
-  const submitFeedback = (app: any) => {
-    if(!feedback) return;
+  const submitFeedback = (appId: string, docId: string) => {
+    if (!feedback) return;
     const all = JSON.parse(localStorage.getItem('userAppointments') || '[]');
-    const drApps = JSON.parse(localStorage.getItem(`dr_appointments_${app.doc.id}`) || '[]');
-    const updateLocal = all.map((a:any)=>a.id === app.id ? {...a, feedback} : a);
-    const updateDr = drApps.map((a:any)=>a.id === app.id ? {...a, feedback} : a);
-    localStorage.setItem('userAppointments', JSON.stringify(updateLocal));
-    localStorage.setItem(`dr_appointments_${app.doc.id}`, JSON.stringify(updateDr));
-    alert("Feedback Published! ⭐");
-    setActiveReport(null); setFeedback("");
+    const drKey = `dr_appointments_${docId}`;
+    const drAll = JSON.parse(localStorage.getItem(drKey) || '[]');
+    
+    const update = (list: any[]) => list.map(a => a.id === appId ? {...a, feedback} : a);
+    
+    localStorage.setItem('userAppointments', JSON.stringify(update(all)));
+    localStorage.setItem(drKey, JSON.stringify(update(drAll)));
+    setFeedback("");
+    alert("Review Synced to Doctor's Dashboard! ⭐");
   };
+
+  const generatePDF = () => { window.print(); };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 text-left text-sm font-sans font-black">
-      <div className="flex gap-2 p-1.5 bg-slate-200/50 rounded-2xl w-fit shadow-inner mx-auto lg:mx-0">
+    <div className="max-w-4xl mx-auto space-y-10 font-black uppercase italic">
+      <div className="flex gap-1 p-1 bg-slate-200/40 rounded-xl w-fit shadow-inner mx-auto border border-white">
         {['Upcoming', 'Completed', 'Canceled'].map(t => (
-          <button key={`filt-p-${t}`} onClick={() => setFilter(t)} className={`px-10 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${filter === t ? 'bg-white text-blue-600 shadow-xl shadow-blue-500/10' : 'text-slate-500'}`}>{t}</button>
+          <button key={t} onClick={() => setFilter(t)} className={`px-10 py-3 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${filter === t ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>{t}</button>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-8 text-left font-sans">
+
+      <div className="grid grid-cols-1 gap-4 text-left">
         {apps.filter(a => a.status === filter).map(a => (
-          <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} key={`p-app-row-${a.id}-${Math.random()}`} className="bg-white border border-slate-100 p-10 rounded-[4rem] flex flex-col lg:flex-row justify-between items-center gap-10 shadow-xl shadow-blue-900/5 transition-all hover:border-blue-200 text-left">
-            <div className="flex items-center gap-8 w-full text-left font-sans">
-              <img src={a.doc?.image} className="w-24 h-24 rounded-[2rem] object-cover ring-8 ring-slate-50 shadow-xl" alt="dr" />
-              <div className="flex-1 space-y-1 text-left">
-                 <h4 className="font-black text-2xl text-slate-900 tracking-tighter leading-none text-left font-sans uppercase">Dr. {a.doc?.name}</h4>
-                 <p className="text-[11px] text-blue-600 font-black uppercase tracking-[3px] block mt-2 text-left font-sans">{a.doc?.specialty} • {a.status}</p>
-                 <div className="flex gap-4 mt-4 text-slate-400 font-bold uppercase text-[10px] text-left font-sans tracking-widest">
-                    <span className="flex items-center gap-1.5"><HiOutlineCalendar size={16}/> {a.date}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineClock size={16}/> {a.time}</span>
+          <motion.div layout key={a.id} className="bg-white border border-slate-200 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-8 shadow-sm hover:border-blue-300 transition-all">
+            <div className="flex items-center gap-6 w-full text-left">
+              <img src={a.doc?.image} className="w-16 h-16 rounded-xl object-cover border-4 border-slate-50 shadow-md" alt="dr" />
+              <div className="flex-1 space-y-1">
+                 <h4 className="font-black text-lg text-slate-900 tracking-tight leading-none uppercase">Dr. {a.doc?.name}</h4>
+                 <p className="text-[9px] text-blue-600 font-black tracking-[3px] uppercase">{a.doc?.specialty} • {a.status}</p>
+                 <div className="flex gap-5 mt-3 text-slate-400 font-bold text-[8px] uppercase tracking-[2px]">
+                    <span className="flex items-center gap-1"><HiOutlineCalendar size={14}/> {a.date}</span>
+                    <span className="flex items-center gap-1"><HiOutlineClock size={14}/> {a.time}</span>
                  </div>
               </div>
             </div>
-            <div className="flex gap-4 w-full lg:w-auto text-left">
-              {filter === 'Upcoming' && (
-                <div className="flex gap-2">
-                   <button onClick={() => handleAction(a.id, a.doc.id, 'reschedule')} className="px-6 py-4 bg-blue-50 text-blue-600 rounded-2xl font-black uppercase text-[10px] flex items-center gap-2 hover:bg-blue-100"><HiOutlineRefresh size={18}/> Reschedule</button>
-                   <button onClick={() => handleAction(a.id, a.doc.id, 'cancel')} className="px-6 py-4 bg-red-50 text-red-500 rounded-2xl font-black uppercase text-[10px] flex items-center gap-2 hover:bg-red-100"><HiOutlineTrash size={18}/> Cancel</button>
-                </div>
-              )}
+            <div className="flex flex-col gap-3 w-full md:w-auto">
               {filter === 'Completed' && (
-                <button onClick={() => setActiveReport(a)} className="w-full lg:w-auto px-12 py-4 bg-blue-600 text-white rounded-[1.5rem] font-black uppercase text-[10px] tracking-widest shadow-xl active:scale-95 transition-all flex items-center justify-center gap-3 font-sans uppercase tracking-[2px]"><HiOutlineDocumentText size={18}/> Review diagnostic Report</button>
+                <>
+                  <button onClick={() => setActiveReport(a)} className="w-full px-10 py-3.5 bg-slate-900 text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-blue-600 flex items-center justify-center gap-2"><HiOutlineDocumentText size={16}/> View_PHR</button>
+                  {!a.feedback ? (
+                    <div className="flex gap-2">
+                      <input value={feedback} onChange={e=>setFeedback(e.target.value)} placeholder="Review..." className="bg-slate-50 border p-2 rounded-lg text-[9px] outline-none font-black flex-1"/>
+                      <button onClick={()=>submitFeedback(a.id, a.doc.id)} className="bg-blue-600 text-white px-3 py-1 rounded-lg text-[8px] font-black">SEND</button>
+                    </div>
+                  ) : <p className="text-[7px] text-emerald-600 bg-emerald-50 p-2 rounded-lg text-center font-black italic">Sent: "{a.feedback}"</p>}
+                </>
               )}
             </div>
           </motion.div>
@@ -268,44 +194,85 @@ function AppointmentsModule({ user, router }: any) {
 
       <AnimatePresence>
         {activeReport && (
-           <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
-              <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="bg-white w-full max-w-5xl rounded-[4rem] p-12 shadow-2xl space-y-10 text-left max-h-[90vh] overflow-y-auto custom-scroll text-left">
-                 <div className="flex justify-between items-start border-b pb-8 border-slate-100 text-left">
-                    <div className="space-y-1 text-left">
-                      <h3 className="text-4xl font-black text-slate-900 tracking-tighter text-left uppercase font-sans">Clinical protocol Summary</h3>
-                      <p className="text-[11px] font-black text-blue-600 uppercase tracking-[4px] text-left font-sans">Practitioner: Dr. {activeReport.doc.name} • Session: {activeReport.id.slice(0,8)}</p>
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
+             <motion.div initial={{ scale: 0.98 }} animate={{ scale: 1 }} className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl max-h-[85vh] overflow-hidden flex flex-col">
+                <div className="flex justify-between items-center bg-slate-50 px-6 py-4 border-b border-slate-200">
+                   <h3 className="text-sm font-black uppercase">Diagnostic_Summary</h3>
+                   <div className="flex gap-3">
+                      <button onClick={generatePDF} className="px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-[9px] font-black uppercase flex items-center gap-2"><HiOutlineDocumentDownload size={18}/> Export_PDF</button>
+                      <button onClick={()=>setActiveReport(null)} className="p-2 bg-white border rounded-xl hover:text-red-500 transition-all"><HiX size={20}/></button>
+                   </div>
+                </div>
+                <div id="report-printable" className="flex-1 overflow-y-auto p-12 bg-white text-left text-slate-800">
+                    {/* Full PHR Data Display (already includes symptoms and RX) */}
+                    <div className="flex justify-between border-b-2 border-blue-600 pb-8 mb-8 font-black">
+                        <div className="text-left"><h2 className="text-3xl text-blue-600 tracking-tighter uppercase italic">PEARLTHOUGHT.</h2><p className="text-[8px] tracking-[6px] text-slate-400 mt-2 italic">CLINICAL DIAGNOSTICS LAYER</p></div>
+                        <div className="text-right space-y-1 font-black"><p className="text-[10px] uppercase">UID: {activeReport.id.slice(-8)}</p><p className="text-[9px] text-slate-400 uppercase tracking-[2px]">INTAKE: {activeReport.date}</p></div>
                     </div>
-                    <HiX onClick={()=>setActiveReport(null)} className="cursor-pointer text-slate-300 hover:text-red-500 transition-all scale-150 hover:rotate-90" />
-                 </div>
-                 
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
-                    <div className="space-y-8 bg-slate-50 p-10 rounded-[3.5rem] shadow-inner text-left font-sans tracking-widest uppercase">
-                       <div className="space-y-3 text-left">
-                          <h4 className="font-black text-xs uppercase text-emerald-600 tracking-[3px] bg-emerald-50 w-fit px-4 py-1 rounded-xl text-left">Professional clinical Advice</h4>
-                          <p className="text-lg font-bold text-slate-700 leading-relaxed italic text-left normal-case">"{activeReport.prescription || "Diagnosis pending clinical review"}"</p>
-                       </div>
+                    <div className="grid grid-cols-2 gap-8 mb-8 font-black">
+                        <div><p className="text-[8px] text-slate-400 tracking-[3px] mb-2 uppercase">Patient</p><p className="text-2xl uppercase italic">{activeReport.patientName}</p></div>
+                        <div className="text-right"><p className="text-[8px] text-slate-400 tracking-[3px] mb-2 uppercase">Specialist</p><p className="text-2xl uppercase italic">Dr. {activeReport.doc.name}</p></div>
                     </div>
-
-                    <div className="space-y-8 text-left font-sans uppercase tracking-widest">
-                       {!activeReport.feedback ? (
-                         <div className="space-y-6 text-left">
-                            <h4 className="font-black text-xs uppercase text-amber-600 tracking-[3px] bg-amber-50 w-fit px-4 py-1 rounded-xl text-left font-sans">Practitioner Testimonial</h4>
-                            <textarea value={feedback} onChange={e=>setFeedback(e.target.value)} placeholder="Type review..." className="w-full p-8 bg-slate-50 border-none rounded-[3rem] font-bold text-sm h-48 outline-none shadow-inner focus:ring-4 ring-amber-50 transition-all font-sans normal-case" />
-                            <button onClick={()=>submitFeedback(activeReport)} className="w-full py-6 bg-amber-500 text-white rounded-[2rem] font-black uppercase text-[11px] tracking-widest shadow-xl active:scale-95 transition-all font-sans">Sync Review</button>
+                    <div className="space-y-8 font-black">
+                         <div className="p-8 bg-slate-900 rounded-2xl text-white shadow-xl italic">
+                           <p className="text-[8px] text-blue-400 tracking-[4px] mb-3 uppercase">SYMPTOMS_REPORTED</p>
+                           <p className="text-xl">"{activeReport.problem}"</p>
                          </div>
-                       ) : (
-                         <div className="p-12 bg-amber-50/50 rounded-[4rem] border-2 border-amber-100 text-center relative overflow-hidden font-sans uppercase font-black">
-                            <div className="absolute top-4 right-6 text-amber-200"><HiOutlineChatAlt2 size={64}/></div>
-                            <p className="text-[10px] font-black text-amber-600 uppercase tracking-[4px] mb-6 relative z-10 text-center font-sans">Feedback Indexed</p>
-                            <p className="text-xl font-bold text-amber-900 italic leading-relaxed text-center font-sans normal-case">"{activeReport.feedback}"</p>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-black">
+                           <div className="p-8 bg-emerald-50 rounded-2xl border-2 border-emerald-100 uppercase italic"><h4 className="text-[9px] text-emerald-600 tracking-[5px] mb-4 border-b border-emerald-100 pb-2 font-black">Clinical_Rx</h4><p className="text-xl text-slate-800">{activeReport.prescription}</p></div>
+                           <div className="p-8 bg-amber-50 rounded-2xl border-2 border-amber-100 uppercase italic"><h4 className="text-[9px] text-amber-600 tracking-[5px] mb-4 border-b border-amber-100 pb-2 font-black">Timing_Protocol</h4><p className="text-xl text-slate-800">{activeReport.timingInstructions || "AS DIRECTED."}</p></div>
                          </div>
-                       )}
                     </div>
-                 </div>
-              </motion.div>
-           </div>
+                </div>
+             </motion.div>
+          </div>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+function MedicalVault({ user, setUser }: any) {
+  const sections = [
+    { id: 'personal', label: 'Identity', icon: <HiOutlineUserCircle/>, bg: 'bg-blue-50', c: 'text-blue-600' }, 
+    { id: 'physical', label: 'Vitals', icon: <HiOutlineHeart/>, bg: 'bg-emerald-50', c: 'text-emerald-600' }, 
+    { id: 'medical', label: 'Conditions', icon: <HiOutlineExclamation/>, bg: 'bg-red-50', c: 'text-red-600' }
+  ];
+  const [data, setData] = useState<any>(user.medicalProfile || { personal: { Age: '25', Gender: 'Male', Blood_Group: 'A+' }, physical: { Height: '175cm', Weight: '70kg' }, medical: { Summary: 'Normal' } });
+  
+  const saveVault = () => {
+    const updated = { ...user, medicalProfile: data };
+    const all = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+    localStorage.setItem('registeredUsers', JSON.stringify(all.map((u:any)=>u.contact === user.contact ? updated : u)));
+    localStorage.setItem('userLogin', JSON.stringify(updated));
+    setUser(updated);
+    alert("PHR VAULT SYNCED! DOCTORS CAN NOW ACCESS THIS DATA. ✅");
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-12 text-left font-black uppercase italic">
+      <div className="flex justify-between items-center border-b pb-8">
+          <div><h3 className="text-3xl font-black tracking-tighter uppercase italic leading-none">Health Record Matrix</h3><p className="text-[8px] text-slate-400 tracking-[8px] mt-2 italic">PEARLTHOUGHT_SECURE_VAULT_LAYER</p></div>
+          <button onClick={saveVault} className="px-10 py-5 bg-blue-600 text-white rounded-2xl font-black uppercase text-[10px] tracking-[5px] shadow-lg hover:bg-blue-700 transition-all italic">Sync & Share Records</button>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {sections.map(s => (
+          <div key={s.id} className="bg-white border border-slate-200 p-8 rounded-3xl shadow-sm hover:border-blue-400 transition-all text-left">
+             <div className={`${s.bg} ${s.c} w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-inner`}>{s.icon}</div>
+             <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-[4px] mb-6 italic">{s.label} COMPONENT</h4>
+             <div className="space-y-3 font-black italic">
+                {Object.entries(data[s.id] || {}).map(([k, v]: any) => (
+                  <div key={k} className="flex justify-between border-b border-slate-50 pb-2">
+                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{k.replace('_', ' ')}</p>
+                     <input value={v} onChange={(e)=>{
+                        const newData = {...data}; newData[s.id][k] = e.target.value; setData(newData);
+                     }} className={`text-right bg-transparent border-none outline-none text-xs font-black ${s.c} w-1/2 p-0 focus:ring-0 uppercase italic`} />
+                  </div>
+                ))}
+             </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -314,20 +281,19 @@ function PatientTimeline() {
   const [apps, setApps] = useState<any[]>([]);
   useEffect(() => { setApps(JSON.parse(localStorage.getItem('userAppointments') || '[]').filter((a:any)=>a.status !== 'Canceled')); }, []);
   return (
-    <div className="bg-white border rounded-[4rem] p-12 shadow-sm text-left relative overflow-hidden font-sans">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-blue-50/50 rounded-full -mr-40 -mt-40 blur-[100px] pointer-events-none" />
-      <h3 className="text-3xl font-black mb-12 tracking-tight flex items-center gap-4 text-slate-900 uppercase tracking-tighter relative z-10 text-left font-sans">Medical chronology</h3>
+    <div className="bg-white border border-slate-200 rounded-[3rem] p-12 shadow-sm text-left font-black uppercase italic">
+      <h3 className="text-3xl font-black mb-12 border-l-[12px] border-blue-600 pl-6 py-2">Consultation Timeline</h3>
       <div className="space-y-12">
         {apps.map(a => (
-          <div key={`timeline-${a.id}-${Math.random()}`} className="flex gap-10 items-start border-b border-slate-50 pb-12 last:border-0 relative z-10 text-left">
-             <div className="w-24 text-center shrink-0">
-                <span className="text-xs font-black text-slate-300 uppercase tracking-widest text-center font-sans">{new Date(a.date).toLocaleString('default', { month: 'short' })}</span>
-                <span className="text-5xl font-black text-slate-900 block mt-1 text-center font-sans">{new Date(a.date).getDate()}</span>
+          <div key={a.id} className="flex gap-10 items-start border-b border-slate-50 pb-12 last:border-0 relative font-black uppercase italic">
+             <div className="w-20 text-center shrink-0">
+                <span className="text-[10px] font-black text-slate-300 uppercase tracking-[6px] italic">{new Date(a.date).toLocaleString('default', { month: 'short' })}</span>
+                <span className="text-4xl font-black text-slate-900 block mt-3 leading-none italic">{new Date(a.date).getDate()}</span>
              </div>
-             <div className={`flex-1 p-10 rounded-[3.5rem] border-l-[14px] shadow-xl ${a.status === 'Completed' ? 'bg-emerald-50/50 border-emerald-500 shadow-emerald-900/5' : 'bg-blue-50/50 border-blue-500 shadow-blue-900/5'} text-left`}>
-                <p className="text-[11px] font-black text-blue-600 uppercase mb-3 tracking-[3px] leading-none text-left font-sans">{a.time}</p>
-                <h4 className="font-black text-2xl text-slate-800 tracking-tighter text-left uppercase font-sans">PHR Session: Dr. {a.doc.name}</h4>
-                <p className="text-xs font-bold text-slate-400 mt-2 uppercase tracking-widest text-left font-sans">{a.doc.specialty} • {a.status}</p>
+             <div className={`flex-1 p-8 rounded-2xl border-l-[8px] shadow-md ${a.status === 'Completed' ? 'bg-emerald-50/40 border-emerald-500' : 'bg-blue-50/40 border-blue-500'} font-black italic`}>
+                <p className="text-[9px] text-blue-600 uppercase mb-3 tracking-[3px] leading-none font-black">{a.time}</p>
+                <h4 className="font-black text-xl text-slate-800 tracking-tighter italic leading-none uppercase">Dr. {a.doc.name}</h4>
+                <p className="text-[10px] font-black text-slate-400 mt-3 uppercase tracking-widest leading-none font-black">{a.doc.specialty} • {a.status}</p>
              </div>
           </div>
         ))}
@@ -338,17 +304,13 @@ function PatientTimeline() {
 
 function NotificationModule({ notifs, removeNotif }: any) {
   return (
-    <div className="max-w-2xl mx-auto space-y-6 text-left font-sans">
-      <h3 className="font-black text-3xl text-left px-4 tracking-tighter text-slate-900 uppercase font-sans">System alerts</h3>
+    <div className="max-w-2xl mx-auto space-y-6 font-black uppercase italic text-left">
+      <h3 className="text-2xl font-black text-slate-900 tracking-tighter px-4">Alert Layer</h3>
       <AnimatePresence mode="popLayout">
         {notifs.map((n: any) => (
-          <motion.div initial={{ x: -100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 100, opacity: 0 }} key={`p-notif-${n.id}-${Math.random()}`} className="bg-white border border-slate-100 p-8 rounded-[3rem] flex justify-between items-center shadow-xl shadow-blue-900/5 hover:border-blue-200 transition-all text-left group">
-            <div className="flex-1 pr-6 relative text-left">
-              <div className="w-1.5 h-10 bg-blue-600 absolute -left-4 top-0 rounded-full opacity-0 group-hover:opacity-100 transition-all text-left font-sans" />
-              <p className="text-sm font-black text-slate-800 leading-relaxed text-left font-sans">{n.msg}</p>
-              <span className="text-[10px] text-slate-400 font-black uppercase tracking-[2px] block mt-3 text-left font-sans">{n.time}</span>
-            </div>
-            <button onClick={() => removeNotif(n.id)} className="p-4 bg-slate-50 text-slate-300 hover:text-red-500 hover:rotate-90 rounded-2xl transition-all"><HiX size={20} /></button>
+          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ opacity: 0, x: 20 }} key={n.id} className="bg-white border border-slate-200 p-6 rounded-2xl flex justify-between items-center shadow-sm hover:border-blue-300 transition-all font-black uppercase italic">
+            <div className="flex-1 pr-6"><p className="text-xs font-bold text-slate-800 leading-snug uppercase italic">{n.msg}</p><span className="text-[8px] text-slate-400 font-black mt-2 block uppercase font-black">{n.time}</span></div>
+            <button onClick={() => removeNotif(n.id)} className="p-3 bg-slate-50 text-slate-300 hover:text-red-500 rounded-xl transition-all"><HiX size={20} /></button>
           </motion.div>
         ))}
       </AnimatePresence>
